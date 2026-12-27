@@ -6,8 +6,8 @@ services:
     image: nmap-mcp:latest
     container_name: nmap-mcp
     environment:
-      - HOST:0.0.0.0
-      - NMAP_PRIVILEGED:1
+      - HOST=0.0.0.0
+      - NMAP_PRIVILEGED=1
     tmpfs:
       - /tmp:size=16m,noexec,nosuid,nodev
     cpus: 0.5
