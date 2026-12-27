@@ -1,21 +1,24 @@
-version: "3"
-
 services:
   nmap-mcp:
     build:
       context: .
       network: host
     image: nmap-mcp:latest
+    container_name: nmap-mcp
     environment:
       - HOST:0.0.0.0
+      - NMAP_PRIVILEGED:1
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid,nodev
     cpus: 0.5
     mem_limit: 512mb
+    pids_limit: 128
     network_mode: host
     user: 1000:1000
+    cap_drop:
+      - ALL
     cap_add:
       - NET_ADMIN
-      - NET_RAW 
-    security_opt:
-      - 'no-new-privileges:true'
+      - NET_RAW
     privileged: false
 
